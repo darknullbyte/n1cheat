@@ -1233,25 +1233,12 @@
     const _origBind   = Function.prototype.bind;
     let _aimbotInited = false;
     let _lastGameMain = null;
-    Function.prototype.bind = function () {
-        if (arguments?.[0]?.cam) {
-            const gm = arguments[0];
-            window._nmGameMain = gm;
-            if (gm !== _lastGameMain) {
-                _lastGameMain = gm;
-                _aimbotInited = false;
-                espCanvas = null;
-                espCtx    = null;
-            }
-            if (!_aimbotInited) {
-                _aimbotInited = true;
-                setTimeout(initAimbot, 300);
-            }
-        }
-        return _origBind.apply(this, arguments);
-    };
+window._nmOnNewGameMain = function () {
+    espCanvas = null;
+    espCtx    = null;
+};
 
-    function initAimbot() {
+window._nmInitAimbot = function () {
         initFovOverlay();
         initEsp();
         let targetHistory = new Map();
